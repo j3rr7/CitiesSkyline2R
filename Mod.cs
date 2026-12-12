@@ -27,6 +27,7 @@ namespace CitiesSkyline2R
             AssetDatabase.global.LoadSettings(nameof(CitiesSkyline2R), Settings, new Setting(this));
 
             updateSystem.UpdateAt<PowerBoostSystem>(SystemUpdatePhase.MainLoop);
+            updateSystem.UpdateAt<ServiceBoostSystem>(SystemUpdatePhase.MainLoop);
             updateSystem.UpdateAt<AchievementFixerSystem>(SystemUpdatePhase.MainLoop);
         }
 

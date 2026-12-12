@@ -10,11 +10,11 @@ namespace CitiesSkyline2R
 {
     public partial class PowerBoostSystem : GameSystemBase
     {
-        private const int MaxOutputValue = 1_000_000;
-        private const int MaxSliderMultiplier = 1000;
+        private const int MaxOutputValue = int.MaxValue;
+        private const int MaxSliderMultiplier = 1_000_000;
         private const float MaxWindEfficiencyThreshold = 0.01f;
-        private const float MaxHydroFactor = 100f;
-        private const float GarbagePowerPerUnit = 1_000f;
+        private const float MaxHydroFactor = float.MaxValue;
+        private const float GarbagePowerPerUnit = float.MaxValue;
 
         private struct OriginalUtilityValues
         {
