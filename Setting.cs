@@ -8,7 +8,7 @@ namespace CitiesSkyline2R
 {
     [FileLocation(nameof(CitiesSkyline2R))]
     [SettingsUITabOrder(PowerTab, WaterTab, GarbageTab)]
-    [SettingsUIGroupOrder(PowerGroup, WaterGroup, GarbageGroup, ActionsGroup)]
+    [SettingsUIGroupOrder(PowerGroup, WaterGroup, GarbageGroup, OpGroup, ActionsGroup)]
     public class Setting : ModSetting
     {
         public const string PowerTab = "Power";
@@ -19,6 +19,7 @@ namespace CitiesSkyline2R
         public const string WaterGroup = "WaterFacilities";
         public const string GarbageGroup = "GarbageFacilities";
         public const string ActionsGroup = "Actions";
+        public const string OpGroup = "Overpowered";
 
         public Setting(IMod mod) : base(mod)
         {
@@ -71,6 +72,11 @@ namespace CitiesSkyline2R
         [SettingsUISlider(min = 1, max = 100, step = 1)]
         public int GarbageStorageMultiplier { get; set; }
 
+        // --- Overpowered Mode ---
+
+        [SettingsUISection(PowerTab, OpGroup)]
+        public bool MaxEverything { get; set; }
+
         // --- Reset Buttons ---
 
         [SettingsUISection(PowerTab, ActionsGroup)]
@@ -100,6 +106,7 @@ namespace CitiesSkyline2R
                 SewageOutletMultiplier = 1;
                 GarbageProcessingMultiplier = 1;
                 GarbageStorageMultiplier = 1;
+                MaxEverything = false;
                 ApplyAndSave();
             }
         }
@@ -116,6 +123,7 @@ namespace CitiesSkyline2R
             SewageOutletMultiplier = 10;
             GarbageProcessingMultiplier = 10;
             GarbageStorageMultiplier = 10;
+            MaxEverything = false;
         }
     }
 
@@ -143,6 +151,7 @@ namespace CitiesSkyline2R
                 { _setting.GetOptionGroupLocaleID(Setting.PowerGroup), "Power Generation Multipliers (1x - 100x)" },
                 { _setting.GetOptionGroupLocaleID(Setting.WaterGroup), "Water & Sewage Capacity Multipliers (1x - 100x)" },
                 { _setting.GetOptionGroupLocaleID(Setting.GarbageGroup), "Garbage Processing & Storage Multipliers (1x - 100x)" },
+                { _setting.GetOptionGroupLocaleID(Setting.OpGroup), "Overpowered Mode" },
                 { _setting.GetOptionGroupLocaleID(Setting.ActionsGroup), "Reset" },
 
                 // Power Labels & Descriptions
@@ -177,6 +186,10 @@ namespace CitiesSkyline2R
 
                 { _setting.GetOptionLabelLocaleID(nameof(Setting.GarbageStorageMultiplier)), "Garbage Storage Capacity" },
                 { _setting.GetOptionDescLocaleID(nameof(Setting.GarbageStorageMultiplier)), "Multiplies garbage storage capacity across landfills, incinerators, recycling centers, and storage extensions." },
+
+                // Overpowered Mode
+                { _setting.GetOptionLabelLocaleID(nameof(Setting.MaxEverything)), "Max Everything (1,000,000 + 100% efficiency)" },
+                { _setting.GetOptionDescLocaleID(nameof(Setting.MaxEverything)), "Overrides every multiplier above: sets all power, water, sewage and garbage output/capacity to 1,000,000 and forces efficiency to 100%. Turn off to return to the per-slider multipliers." },
 
                 // Reset Buttons
                 { _setting.GetOptionLabelLocaleID(nameof(Setting.ResetToDefaults)), "Reset All to Default (10x)" },
