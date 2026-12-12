@@ -1,4 +1,4 @@
-using Game;
+﻿using Game;
 using Game.Prefabs;
 using System;
 using System.Collections.Generic;
@@ -102,16 +102,16 @@ namespace CitiesSkyline2R
             var current = new AppliedMultipliers
             {
                 MaxEverything = Mod.Settings.MaxEverything,
-                BasePower = Mathf.Clamp(Mod.Settings.BasePowerMultiplier, 1, MaxSliderMultiplier),
-                WindPower = Mathf.Clamp(Mod.Settings.WindPowerMultiplier, 1, MaxSliderMultiplier),
-                SolarPower = Mathf.Clamp(Mod.Settings.SolarPowerMultiplier, 1, MaxSliderMultiplier),
-                HydroPower = Mathf.Clamp(Mod.Settings.HydroPowerMultiplier, 1, MaxSliderMultiplier),
-                GeothermalPower = Mathf.Clamp(Mod.Settings.GeothermalPowerMultiplier, 1, MaxSliderMultiplier),
-                GarbagePower = Mathf.Clamp(Mod.Settings.GarbagePowerMultiplier, 1, MaxSliderMultiplier),
-                WaterPumping = Mathf.Clamp(Mod.Settings.WaterPumpingMultiplier, 1, MaxSliderMultiplier),
-                SewageOutlet = Mathf.Clamp(Mod.Settings.SewageOutletMultiplier, 1, MaxSliderMultiplier),
-                GarbageProcessing = Mathf.Clamp(Mod.Settings.GarbageProcessingMultiplier, 1, MaxSliderMultiplier),
-                GarbageStorage = Mathf.Clamp(Mod.Settings.GarbageStorageMultiplier, 1, MaxSliderMultiplier)
+                BasePower = Setting.ParseMultiplier(Mod.Settings.BasePowerMultiplier),
+                WindPower = Setting.ParseMultiplier(Mod.Settings.WindPowerMultiplier),
+                SolarPower = Setting.ParseMultiplier(Mod.Settings.SolarPowerMultiplier),
+                HydroPower = Setting.ParseMultiplier(Mod.Settings.HydroPowerMultiplier),
+                GeothermalPower = Setting.ParseMultiplier(Mod.Settings.GeothermalPowerMultiplier),
+                GarbagePower = Setting.ParseMultiplier(Mod.Settings.GarbagePowerMultiplier),
+                WaterPumping = Setting.ParseMultiplier(Mod.Settings.WaterPumpingMultiplier),
+                SewageOutlet = Setting.ParseMultiplier(Mod.Settings.SewageOutletMultiplier),
+                GarbageProcessing = Setting.ParseMultiplier(Mod.Settings.GarbageProcessingMultiplier),
+                GarbageStorage = Setting.ParseMultiplier(Mod.Settings.GarbageStorageMultiplier)
             };
 
             int currentPrefabCount = _utilityPrefabQuery.CalculateEntityCount();

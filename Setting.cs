@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Colossal;
 using Colossal.IO.AssetDatabase;
 using Game.Modding;
@@ -39,186 +39,208 @@ namespace CitiesSkyline2R
         public const string ActionsGroup = "Actions";
         public const string OpGroup = "Overpowered";
 
+        public const int MinMultiplier = 1;
         public const int MaxMultiplier = 1_000_000;
+        public const int DefaultMultiplier = 10;
 
         public Setting(IMod mod) : base(mod)
         {
             SetDefaults();
         }
 
-        // --- Power Sliders ---
+        /// <summary>
+        /// Parses a typed multiplier, falling back to the default for invalid input and clamping to the supported range.
+        /// </summary>
+        public static int ParseMultiplier(string? text)
+        {
+            if (!long.TryParse(text?.Trim(), System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out long value))
+                return DefaultMultiplier;
+
+            return (int)System.Math.Clamp(value, MinMultiplier, MaxMultiplier);
+        }
+
+        private void SetAllMultipliers(string value)
+        {
+            foreach (var property in typeof(Setting).GetProperties())
+            {
+                if (property.PropertyType == typeof(string) && property.CanWrite)
+                    property.SetValue(this, value);
+            }
+        }
+
+        // --- Power Inputs ---
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int BasePowerMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string BasePowerMultiplier { get; set; } = "10";
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int WindPowerMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string WindPowerMultiplier { get; set; } = "10";
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int SolarPowerMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string SolarPowerMultiplier { get; set; } = "10";
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int HydroPowerMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string HydroPowerMultiplier { get; set; } = "10";
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int GeothermalPowerMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string GeothermalPowerMultiplier { get; set; } = "10";
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int GarbagePowerMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string GarbagePowerMultiplier { get; set; } = "10";
 
-        // --- Water & Sewage Sliders ---
+        // --- Water & Sewage Inputs ---
 
         [SettingsUISection(WaterTab, WaterGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int WaterPumpingMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string WaterPumpingMultiplier { get; set; } = "10";
 
         [SettingsUISection(WaterTab, WaterGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int SewageOutletMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string SewageOutletMultiplier { get; set; } = "10";
 
-        // --- Garbage Sliders ---
-
-        [SettingsUISection(GarbageTab, GarbageGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int GarbageProcessingMultiplier { get; set; }
+        // --- Garbage Inputs ---
 
         [SettingsUISection(GarbageTab, GarbageGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int GarbageStorageMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string GarbageProcessingMultiplier { get; set; } = "10";
 
         [SettingsUISection(GarbageTab, GarbageGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int GarbageTruckMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string GarbageStorageMultiplier { get; set; } = "10";
 
-        // --- Health Sliders ---
+        [SettingsUISection(GarbageTab, GarbageGroup)]
+        [SettingsUITextInput]
+        public string GarbageTruckMultiplier { get; set; } = "10";
 
-        [SettingsUISection(HealthTab, HealthGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int HospitalMultiplier { get; set; }
-
-        [SettingsUISection(HealthTab, HealthGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int DeathcareMultiplier { get; set; }
+        // --- Health Inputs ---
 
         [SettingsUISection(HealthTab, HealthGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int ShelterMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string HospitalMultiplier { get; set; } = "10";
 
-        // --- Fire Sliders ---
+        [SettingsUISection(HealthTab, HealthGroup)]
+        [SettingsUITextInput]
+        public string DeathcareMultiplier { get; set; } = "10";
+
+        [SettingsUISection(HealthTab, HealthGroup)]
+        [SettingsUITextInput]
+        public string ShelterMultiplier { get; set; } = "10";
+
+        // --- Fire Inputs ---
 
         [SettingsUISection(FireTab, FireGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int FireStationMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string FireStationMultiplier { get; set; } = "10";
 
         [SettingsUISection(FireTab, FireGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int FireEngineMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string FireEngineMultiplier { get; set; } = "10";
 
-        // --- Police Sliders ---
-
-        [SettingsUISection(PoliceTab, PoliceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int PoliceStationMultiplier { get; set; }
+        // --- Police Inputs ---
 
         [SettingsUISection(PoliceTab, PoliceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int PrisonMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string PoliceStationMultiplier { get; set; } = "10";
 
         [SettingsUISection(PoliceTab, PoliceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int PoliceCarMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string PrisonMultiplier { get; set; } = "10";
 
-        // --- Education Sliders ---
+        [SettingsUISection(PoliceTab, PoliceGroup)]
+        [SettingsUITextInput]
+        public string PoliceCarMultiplier { get; set; } = "10";
+
+        // --- Education Inputs ---
 
         [SettingsUISection(EducationTab, EducationGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int SchoolMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string SchoolMultiplier { get; set; } = "10";
 
-        // --- Transport Sliders ---
-
-        [SettingsUISection(TransportTab, TransportGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int PublicTransportMultiplier { get; set; }
+        // --- Transport Inputs ---
 
         [SettingsUISection(TransportTab, TransportGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int TransportStopMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string PublicTransportMultiplier { get; set; } = "10";
 
         [SettingsUISection(TransportTab, TransportGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int TransportDepotMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string TransportStopMultiplier { get; set; } = "10";
 
         [SettingsUISection(TransportTab, TransportGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int TransportStationMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string TransportDepotMultiplier { get; set; } = "10";
+
+        [SettingsUISection(TransportTab, TransportGroup)]
+        [SettingsUITextInput]
+        public string TransportStationMultiplier { get; set; } = "10";
 
         [SettingsUISection(TransportTab, CargoGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int CargoStationMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string CargoStationMultiplier { get; set; } = "10";
 
-        // --- Post Sliders ---
-
-        [SettingsUISection(PostTab, PostGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int PostFacilityMultiplier { get; set; }
+        // --- Post Inputs ---
 
         [SettingsUISection(PostTab, PostGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int PostVanMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string PostFacilityMultiplier { get; set; } = "10";
 
         [SettingsUISection(PostTab, PostGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int MailBoxMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string PostVanMultiplier { get; set; } = "10";
 
-        // --- Maintenance Sliders ---
+        [SettingsUISection(PostTab, PostGroup)]
+        [SettingsUITextInput]
+        public string MailBoxMultiplier { get; set; } = "10";
+
+        // --- Maintenance Inputs ---
 
         [SettingsUISection(MaintenanceTab, MaintenanceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int MaintenanceDepotMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string MaintenanceDepotMultiplier { get; set; } = "10";
 
         [SettingsUISection(MaintenanceTab, MaintenanceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int MaintenanceVehicleMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string MaintenanceVehicleMultiplier { get; set; } = "10";
 
-        // --- City Sliders ---
-
-        [SettingsUISection(CityTab, CityServiceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int AttractionMultiplier { get; set; }
+        // --- City Inputs ---
 
         [SettingsUISection(CityTab, CityServiceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int LeisureProviderMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string AttractionMultiplier { get; set; } = "10";
 
         [SettingsUISection(CityTab, CityServiceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int TelecomMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string LeisureProviderMultiplier { get; set; } = "10";
 
         [SettingsUISection(CityTab, CityServiceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int PollutionMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string TelecomMultiplier { get; set; } = "10";
 
         [SettingsUISection(CityTab, CityServiceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int ParkingMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string PollutionMultiplier { get; set; } = "10";
 
         [SettingsUISection(CityTab, CityServiceGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int BatteryMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string ParkingMultiplier { get; set; } = "10";
+
+        [SettingsUISection(CityTab, CityServiceGroup)]
+        [SettingsUITextInput]
+        public string BatteryMultiplier { get; set; } = "10";
 
         [SettingsUISection(CityTab, DeliveryGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int DeliveryTruckMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string DeliveryTruckMultiplier { get; set; } = "10";
 
         [SettingsUISection(CityTab, DeliveryGroup)]
-        [SettingsUISlider(min = 10, max = MaxMultiplier, step = 10)]
-        public int TrafficSpawnerMultiplier { get; set; }
+        [SettingsUITextInput]
+        public string TrafficSpawnerMultiplier { get; set; } = "10";
 
         // --- Overpowered Mode ---
 
@@ -244,44 +266,7 @@ namespace CitiesSkyline2R
         {
             set
             {
-                BasePowerMultiplier = 1;
-                WindPowerMultiplier = 1;
-                SolarPowerMultiplier = 1;
-                HydroPowerMultiplier = 1;
-                GeothermalPowerMultiplier = 1;
-                GarbagePowerMultiplier = 1;
-                WaterPumpingMultiplier = 1;
-                SewageOutletMultiplier = 1;
-                GarbageProcessingMultiplier = 1;
-                GarbageStorageMultiplier = 1;
-                GarbageTruckMultiplier = 1;
-                HospitalMultiplier = 1;
-                DeathcareMultiplier = 1;
-                ShelterMultiplier = 1;
-                FireStationMultiplier = 1;
-                FireEngineMultiplier = 1;
-                PoliceStationMultiplier = 1;
-                PrisonMultiplier = 1;
-                PoliceCarMultiplier = 1;
-                SchoolMultiplier = 1;
-                PublicTransportMultiplier = 1;
-                TransportStopMultiplier = 1;
-                TransportDepotMultiplier = 1;
-                TransportStationMultiplier = 1;
-                CargoStationMultiplier = 1;
-                PostFacilityMultiplier = 1;
-                PostVanMultiplier = 1;
-                MailBoxMultiplier = 1;
-                MaintenanceDepotMultiplier = 1;
-                MaintenanceVehicleMultiplier = 1;
-                AttractionMultiplier = 1;
-                LeisureProviderMultiplier = 1;
-                TelecomMultiplier = 1;
-                PollutionMultiplier = 1;
-                ParkingMultiplier = 1;
-                BatteryMultiplier = 1;
-                DeliveryTruckMultiplier = 1;
-                TrafficSpawnerMultiplier = 1;
+                SetAllMultipliers("1");
                 MaxEverything = false;
                 ApplyAndSave();
             }
@@ -289,44 +274,7 @@ namespace CitiesSkyline2R
 
         public override void SetDefaults()
         {
-            BasePowerMultiplier = 10;
-            WindPowerMultiplier = 10;
-            SolarPowerMultiplier = 10;
-            HydroPowerMultiplier = 10;
-            GeothermalPowerMultiplier = 10;
-            GarbagePowerMultiplier = 10;
-            WaterPumpingMultiplier = 10;
-            SewageOutletMultiplier = 10;
-            GarbageProcessingMultiplier = 10;
-            GarbageStorageMultiplier = 10;
-            GarbageTruckMultiplier = 10;
-            HospitalMultiplier = 10;
-            DeathcareMultiplier = 10;
-            ShelterMultiplier = 10;
-            FireStationMultiplier = 10;
-            FireEngineMultiplier = 10;
-            PoliceStationMultiplier = 10;
-            PrisonMultiplier = 10;
-            PoliceCarMultiplier = 10;
-            SchoolMultiplier = 10;
-            PublicTransportMultiplier = 10;
-            TransportStopMultiplier = 10;
-            TransportDepotMultiplier = 10;
-            TransportStationMultiplier = 10;
-            CargoStationMultiplier = 10;
-            PostFacilityMultiplier = 10;
-            PostVanMultiplier = 10;
-            MailBoxMultiplier = 10;
-            MaintenanceDepotMultiplier = 10;
-            MaintenanceVehicleMultiplier = 10;
-            AttractionMultiplier = 10;
-            LeisureProviderMultiplier = 10;
-            TelecomMultiplier = 10;
-            PollutionMultiplier = 10;
-            ParkingMultiplier = 10;
-            BatteryMultiplier = 10;
-            DeliveryTruckMultiplier = 10;
-            TrafficSpawnerMultiplier = 10;
+            SetAllMultipliers("10");
             MaxEverything = false;
         }
     }
@@ -362,19 +310,19 @@ namespace CitiesSkyline2R
                 { _setting.GetOptionTabLocaleID(Setting.CityTab), "City" },
 
                 // Groups
-                { _setting.GetOptionGroupLocaleID(Setting.PowerGroup), "Power Generation Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.WaterGroup), "Water & Sewage Capacity Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.GarbageGroup), "Garbage Processing & Storage Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.HealthGroup), "Health & Deathcare Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.FireGroup), "Fire & Disaster Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.PoliceGroup), "Police & Prison Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.EducationGroup), "Education Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.TransportGroup), "Public Transport Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.CargoGroup), "Cargo Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.PostGroup), "Post Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.MaintenanceGroup), "Maintenance Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.CityServiceGroup), "City Service Multipliers (10x - 1,000,000x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.DeliveryGroup), "Delivery & Traffic Multipliers (10x - 1,000,000x)" },
+                { _setting.GetOptionGroupLocaleID(Setting.PowerGroup), "Power Generation Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.WaterGroup), "Water & Sewage Capacity Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.GarbageGroup), "Garbage Processing & Storage Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.HealthGroup), "Health & Deathcare Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.FireGroup), "Fire & Disaster Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.PoliceGroup), "Police & Prison Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.EducationGroup), "Education Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.TransportGroup), "Public Transport Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.CargoGroup), "Cargo Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.PostGroup), "Post Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.MaintenanceGroup), "Maintenance Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.CityServiceGroup), "City Service Multipliers (enter 1 - 1,000,000)" },
+                { _setting.GetOptionGroupLocaleID(Setting.DeliveryGroup), "Delivery & Traffic Multipliers (enter 1 - 1,000,000)" },
                 { _setting.GetOptionGroupLocaleID(Setting.OpGroup), "Overpowered Mode" },
                 { _setting.GetOptionGroupLocaleID(Setting.ActionsGroup), "Reset" },
 

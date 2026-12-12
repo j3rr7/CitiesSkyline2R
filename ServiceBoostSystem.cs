@@ -1,4 +1,4 @@
-using Game;
+﻿using Game;
 using Game.Prefabs;
 using System;
 using System.Collections.Generic;
@@ -269,7 +269,7 @@ namespace CitiesSkyline2R
             Mod.log.Info($"Applied service multipliers to {entities.Length} prefabs ({(current.MaxEverything ? "MAX" : "multiplier")} mode).");
         }
 
-        private static int Clamp(int value) => Mathf.Clamp(value, 1, MaxSliderMultiplier);
+        private static int Clamp(string value) => Setting.ParseMultiplier(value);
 
         private OriginalServiceValues CaptureOriginalValues(Entity entity)
         {
