@@ -21,6 +21,8 @@ namespace CitiesSkyline2R
         public const string ActionsGroup = "Actions";
         public const string OpGroup = "Overpowered";
 
+        public const int MaxMultiplier = 1000;
+
         public Setting(IMod mod) : base(mod)
         {
             SetDefaults();
@@ -29,47 +31,47 @@ namespace CitiesSkyline2R
         // --- Power Sliders ---
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int BasePowerMultiplier { get; set; }
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int WindPowerMultiplier { get; set; }
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int SolarPowerMultiplier { get; set; }
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int HydroPowerMultiplier { get; set; }
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int GeothermalPowerMultiplier { get; set; }
 
         [SettingsUISection(PowerTab, PowerGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int GarbagePowerMultiplier { get; set; }
 
         // --- Water & Sewage Sliders ---
 
         [SettingsUISection(WaterTab, WaterGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int WaterPumpingMultiplier { get; set; }
 
         [SettingsUISection(WaterTab, WaterGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int SewageOutletMultiplier { get; set; }
 
         // --- Garbage Sliders ---
 
         [SettingsUISection(GarbageTab, GarbageGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int GarbageProcessingMultiplier { get; set; }
 
         [SettingsUISection(GarbageTab, GarbageGroup)]
-        [SettingsUISlider(min = 1, max = 100, step = 1)]
+        [SettingsUISlider(min = 1, max = MaxMultiplier, step = 1)]
         public int GarbageStorageMultiplier { get; set; }
 
         // --- Overpowered Mode ---
@@ -148,9 +150,9 @@ namespace CitiesSkyline2R
                 { _setting.GetOptionTabLocaleID(Setting.PowerTab), "Power" },
                 { _setting.GetOptionTabLocaleID(Setting.WaterTab), "Water & Sewage" },
                 { _setting.GetOptionTabLocaleID(Setting.GarbageTab), "Garbage" },
-                { _setting.GetOptionGroupLocaleID(Setting.PowerGroup), "Power Generation Multipliers (1x - 100x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.WaterGroup), "Water & Sewage Capacity Multipliers (1x - 100x)" },
-                { _setting.GetOptionGroupLocaleID(Setting.GarbageGroup), "Garbage Processing & Storage Multipliers (1x - 100x)" },
+                { _setting.GetOptionGroupLocaleID(Setting.PowerGroup), "Power Generation Multipliers (1x - 1000x)" },
+                { _setting.GetOptionGroupLocaleID(Setting.WaterGroup), "Water & Sewage Capacity Multipliers (1x - 1000x)" },
+                { _setting.GetOptionGroupLocaleID(Setting.GarbageGroup), "Garbage Processing & Storage Multipliers (1x - 1000x)" },
                 { _setting.GetOptionGroupLocaleID(Setting.OpGroup), "Overpowered Mode" },
                 { _setting.GetOptionGroupLocaleID(Setting.ActionsGroup), "Reset" },
 

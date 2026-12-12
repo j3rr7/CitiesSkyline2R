@@ -11,6 +11,7 @@ namespace CitiesSkyline2R
     public partial class PowerBoostSystem : GameSystemBase
     {
         private const int MaxOutputValue = 1_000_000;
+        private const int MaxSliderMultiplier = 1000;
         private const float MaxWindEfficiencyThreshold = 0.01f;
         private const float MaxHydroFactor = 100f;
         private const float GarbagePowerPerUnit = 1_000f;
@@ -101,16 +102,16 @@ namespace CitiesSkyline2R
             var current = new AppliedMultipliers
             {
                 MaxEverything = Mod.Settings.MaxEverything,
-                BasePower = Mathf.Clamp(Mod.Settings.BasePowerMultiplier, 1, 100),
-                WindPower = Mathf.Clamp(Mod.Settings.WindPowerMultiplier, 1, 100),
-                SolarPower = Mathf.Clamp(Mod.Settings.SolarPowerMultiplier, 1, 100),
-                HydroPower = Mathf.Clamp(Mod.Settings.HydroPowerMultiplier, 1, 100),
-                GeothermalPower = Mathf.Clamp(Mod.Settings.GeothermalPowerMultiplier, 1, 100),
-                GarbagePower = Mathf.Clamp(Mod.Settings.GarbagePowerMultiplier, 1, 100),
-                WaterPumping = Mathf.Clamp(Mod.Settings.WaterPumpingMultiplier, 1, 100),
-                SewageOutlet = Mathf.Clamp(Mod.Settings.SewageOutletMultiplier, 1, 100),
-                GarbageProcessing = Mathf.Clamp(Mod.Settings.GarbageProcessingMultiplier, 1, 100),
-                GarbageStorage = Mathf.Clamp(Mod.Settings.GarbageStorageMultiplier, 1, 100)
+                BasePower = Mathf.Clamp(Mod.Settings.BasePowerMultiplier, 1, MaxSliderMultiplier),
+                WindPower = Mathf.Clamp(Mod.Settings.WindPowerMultiplier, 1, MaxSliderMultiplier),
+                SolarPower = Mathf.Clamp(Mod.Settings.SolarPowerMultiplier, 1, MaxSliderMultiplier),
+                HydroPower = Mathf.Clamp(Mod.Settings.HydroPowerMultiplier, 1, MaxSliderMultiplier),
+                GeothermalPower = Mathf.Clamp(Mod.Settings.GeothermalPowerMultiplier, 1, MaxSliderMultiplier),
+                GarbagePower = Mathf.Clamp(Mod.Settings.GarbagePowerMultiplier, 1, MaxSliderMultiplier),
+                WaterPumping = Mathf.Clamp(Mod.Settings.WaterPumpingMultiplier, 1, MaxSliderMultiplier),
+                SewageOutlet = Mathf.Clamp(Mod.Settings.SewageOutletMultiplier, 1, MaxSliderMultiplier),
+                GarbageProcessing = Mathf.Clamp(Mod.Settings.GarbageProcessingMultiplier, 1, MaxSliderMultiplier),
+                GarbageStorage = Mathf.Clamp(Mod.Settings.GarbageStorageMultiplier, 1, MaxSliderMultiplier)
             };
 
             int currentPrefabCount = _utilityPrefabQuery.CalculateEntityCount();
